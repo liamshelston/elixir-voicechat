@@ -1,9 +1,6 @@
 defmodule Receiver do
-  def start do
-    {:ok, socket} = :gen_udp.open(5000, [:binary, active: false])
-
+  def start(socket) do
     IO.puts("Listening on port 5000")
-
     listen(socket)
   end
 
@@ -15,5 +12,3 @@ defmodule Receiver do
     listen(socket)
   end
 end
-
-Receiver.start()
