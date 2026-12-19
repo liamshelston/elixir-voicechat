@@ -5,7 +5,7 @@ defmodule Receiver do
   end
 
   def listen(socket) do
-    {:ok, {ip, port, data}} = :gen_udp.recv(socket, 0)
+    {:ok, {ip, data}} = :gen_udp.recv(socket, 0)
 
     IO.puts("From #{:inet.ntoa(ip)}: #{data}")
 
