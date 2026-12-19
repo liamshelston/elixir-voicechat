@@ -25,6 +25,6 @@ input = IO.gets("Enter IP address (blank to wait): ") |> String.trim()
 
 {:ok, ip} = :inet.parse_address(String.to_charlist(input)) # parse ip later
 
-spawn(fn -> Receiver.start() end)
+spawn(fn -> Receiver.start(socket) end)
 
 Sender.sendMsg(socket, peer_ip, peer_port)
