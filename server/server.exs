@@ -34,3 +34,5 @@ defmodule Server do
     end)
   end
 end
+
+Server.start()
