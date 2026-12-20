@@ -29,9 +29,9 @@ defmodule Server do
           IO.puts("Connection from: #{:inet.ntoa(ip)} MAINTAINING")
           clients
         _ ->
-          IO.puts("unknown packet type from: #{:inet.ntoa(ip)}")
           clients
       end
+      IO.inspect(clients, label: "Connected clients")
       listen(socket, clients)
   end
 
