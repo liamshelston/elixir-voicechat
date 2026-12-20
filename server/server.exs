@@ -6,7 +6,7 @@ defmodule Server do
     {:ok, socket} = :gen_udp.open(port, [:binary, active: false])
 
     clients = MapSet.new()
-    spawn(fn -> listen(socket, clients) end)
+    listen(socket, clients)
   end
 
   def listen(socket, clients) do
@@ -14,22 +14,24 @@ defmodule Server do
       case data do
         <<0>> ->
           clients = MapSet.put(clients, {ip, port})
-          IO.puts("Registering Client at IP: #{ip}")
+          IO.puts("Registering Client at IP: #{:inet.ntoa(ip)}")
+          :gen_udp.send(socket, ip, port, <<1>>)
         <<1>> ->
-          :gen_udp.send(socket, ip, port, "ACK")
           IO.puts("Sending handshake to client")
         <<2, audio::binary>> -> # RECEIVED AUDIO BYTES, DISTRIBUTE TO CLIENTS
-          distributeVoice(socket, clients, data)
-          IO.puts("AUDIO: Audio packet received from #{ip}")
+          distributeVoice(socket, clients, audio)
+          IO.puts("AUDIO: Audio packet received from #{:inet.ntoa(ip)}")
         <<3>> -> clients = MapSet.delete(clients, {ip, port})
-        <<4>> -> IO.puts("Connection from: #{ip} MAINTAINING")
-        _ -> IO.puts("unknown packet type from: #{ip}")
+        <<4>> -> IO.puts("Connection from: #{:inet.ntoa(ip)} MAINTAINING")
+        _ ->
+          IO.puts("unknown packet type from: #{:inet.ntoa(ip)}")
+          clients
       end
       listen(socket, clients)
   end
 
   def distributeVoice(socket, clients, data) do
-    Enum.each(clients, fn ip, port ->
+    Enum.each(clients, fn {ip, port} ->
       :gen_udp.send(socket, ip, port, data)
     end)
   end
