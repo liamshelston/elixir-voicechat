@@ -1,11 +1,25 @@
 defmodule VoiceSender do
+  def default_microphone do
+    command = ~S"""
+    $id = [Windows.Media.Devices.MediaDevice, Windows.Media.Devices, ContentType=WindowsRuntime]::GetDefaultAudioCaptureId('Default')
+    $endpoint = ($id -split '#')[2]
+    (Get-PnpDevice -InstanceId "SWD\MMDEVAPI\$endpoint").FriendlyName
+    """
+
+    {name, 0} = System.cmd("powershell.exe", [
+      "-NoProfile", "-Command", command
+    ])
+
+    String.trim(name)
+  end
+
   def capture_args do
     case :os.type() do
       {:unix, :darwin} ->
         ["-f", "avfoundation", "-i", ":default"]
 
       {:win32, _} ->
-        ["-f", "openal", "-i", "Microphone (BlackShark V3 Xbox - Chat)"]
+        ["-f", "dshow", "-i", "audio=#{default_microphone()}"]
     end
   end
 
