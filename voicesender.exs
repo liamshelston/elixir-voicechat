@@ -19,7 +19,7 @@ defmodule VoiceSender do
         ["-f", "avfoundation", "-i", ":default"]
 
       {:win32, _} ->
-        ["-f", "dshow", "-i", "audio=#{default_microphone()}"]
+        ["-f", "openal", "-i", "audio=#{default_microphone()}"]
     end
   end
 
