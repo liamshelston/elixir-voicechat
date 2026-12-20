@@ -15,13 +15,16 @@ defmodule VoiceSender do
 
   def capture_args do
     case :os.type() do
-      {:unix, :darwin, :linux} ->
+      {:unix, :darwin} ->
         ["-f", "avfoundation", "-i", ":default"]
 
       {:win32, _} ->
         microphone = default_microphone()
         IO.inspect(microphone, label: "Using microphone")
         ["-f", "openal", "-i", microphone]
+
+      {:unix, :linux} ->
+        ["-f", "avfoundation", "-i", ":default"]
     end
   end
 
