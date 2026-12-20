@@ -19,7 +19,9 @@ defmodule VoiceSender do
         ["-f", "avfoundation", "-i", ":default"]
 
       {:win32, _} ->
-        ["-f", "openal", "-i", "audio=#{default_microphone()}"]
+        microphone = default_microphone()
+        IO.inspect(microphone, label: "Using microphone")
+        ["-f", "openal", "-i", microphone]
     end
   end
 
