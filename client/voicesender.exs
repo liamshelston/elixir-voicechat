@@ -28,7 +28,7 @@ defmodule VoiceSender do
     end
   end
 
-  def start(socket, ip, peer_port) do
+  def start(socket, ip, server_port) do
     ffmpeg = System.find_executable("ffmpeg")
 
     args = capture_args() ++ [
@@ -47,16 +47,16 @@ defmodule VoiceSender do
       args: args
     ])
 
-    capture(port, socket, ip, peer_port, <<>>)
+    capture(port, socket, ip, server_port, <<>>)
   end
 
-  def capture(port, socket, ip, peer_port, buffer) do
+  def capture(port, socket, ip, server_port, buffer) do
     receive do
       {^port, {:data, audio}} ->
         remaining = send_frames(
-          buffer <> audio, socket, ip, peer_port
+          buffer <> audio, socket, ip, server_port
         )
-        capture(port, socket, ip, peer_port, remaining)
+        capture(port, socket, ip, server_port, remaining)
 
         {^port, {:exit_status, status}} ->
           IO.puts("FFmpeg exited with status #{status}")
@@ -65,11 +65,11 @@ defmodule VoiceSender do
 
   defp send_frames(
     <<frame::binary-size(640), rest::binary>>,
-    socket, ip, peer_port
+    socket, ip, server_port
   ) do
-    :gen_udp.send(socket, ip, peer_port, frame)
+    :gen_udp.send(socket, ip, server_port, frame)
 
-    send_frames(rest, socket, ip, peer_port)
+    send_frames(rest, socket, ip, server_port)
   end
 
   defp send_frames(buffer, _, _, _) do
