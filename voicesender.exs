@@ -24,7 +24,7 @@ defmodule VoiceSender do
         ["-f", "openal", "-i", microphone]
 
       {:unix, :linux} ->
-        ["-f", "avfoundation", "-i", ":default"]
+        ["-f", "pulse", "-i", "default"]
     end
   end
 
