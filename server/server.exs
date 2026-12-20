@@ -18,11 +18,16 @@ defmodule Server do
           :gen_udp.send(socket, ip, port, <<1>>)
         <<1>> ->
           IO.puts("Sending handshake to client")
+          clients
         <<2, audio::binary>> -> # RECEIVED AUDIO BYTES, DISTRIBUTE TO CLIENTS
           distributeVoice(socket, clients, audio)
           IO.puts("AUDIO: Audio packet received from #{:inet.ntoa(ip)}")
-        <<3>> -> clients = MapSet.delete(clients, {ip, port})
-        <<4>> -> IO.puts("Connection from: #{:inet.ntoa(ip)} MAINTAINING")
+          clients
+        <<3>> ->
+          clients = MapSet.delete(clients, {ip, port})
+        <<4>> ->
+          IO.puts("Connection from: #{:inet.ntoa(ip)} MAINTAINING")
+          clients
         _ ->
           IO.puts("unknown packet type from: #{:inet.ntoa(ip)}")
           clients

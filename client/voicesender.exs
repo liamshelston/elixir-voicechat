@@ -67,7 +67,7 @@ defmodule VoiceSender do
     <<frame::binary-size(640), rest::binary>>,
     socket, ip, server_port
   ) do
-    :gen_udp.send(socket, ip, server_port, frame)
+    :gen_udp.send(socket, ip, server_port, <<2, frame::binary>>)
 
     send_frames(rest, socket, ip, server_port)
   end

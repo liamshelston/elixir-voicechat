@@ -10,7 +10,7 @@ input = IO.gets("Enter Server IP address: ") |> String.trim()
 
     :gen_udp.send(socket, ip, 5000, <<0>>)
 
-    {:ok, {server_ip, server_port, <<>>}} = :gen_udp.recv(socket, 0)
+    {:ok, {server_ip, server_port, <<1>>}} = :gen_udp.recv(socket, 0)
 
     {server_ip, server_port}
 
