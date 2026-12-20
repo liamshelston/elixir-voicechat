@@ -5,23 +5,27 @@ defmodule VoiceSender do
         ["-f", "avfoundation", "-i", ":default"]
 
       {:win32, _} ->
-        ["-f", "openal", "-i", ""]
+        ["-f", "openal", "-i", "Microphone (BlackShark V3 Xbox - Chat)"]
     end
   end
 
   def start(socket, ip, peer_port) do
     ffmpeg = System.find_executable("ffmpeg")
 
+    args = capture_args() ++ [
+      "-ac", "1",
+      "-ar", "16000",
+      "-f", "s16le",
+      "-flush_packets", "1",
+      "pipe:1"
+    ]
+
+    IO.inspect(args, label: "FFmpeg arguments")
+
     port = Port.open({:spawn_executable, ffmpeg}, [
       :binary,
       :exit_status,
-      args: capture_args() ++ [
-        "-ac", "1",
-        "-ar", "16000",
-        "-f", "s16le",
-        "-flush_packets", "1",
-        "pipe:1"
-      ]
+      args: args
     ])
 
     capture(port, socket, ip, peer_port, <<>>)
