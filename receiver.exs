@@ -18,14 +18,11 @@ defmodule Receiver do
     listen(socket, player)
   end
 
-  def listen(socket) do
-    {:ok, {ip, _, data}} = :gen_udp.recv(socket, 0)
-
-    IO.puts("\nFrom #{:inet.ntoa(ip)}: #{data}")
-    IO.write("> ")
+  def listen(socket, player) do
+    {:ok, {_ip, _port, audio}} = :gen_udp.recv(socket, 0)
 
     Port.command(player, audio)
 
-    listen(socket)
+    listen(socket, player)
   end
 end

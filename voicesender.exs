@@ -29,11 +29,10 @@ defmodule VoiceSender do
 
   def capture(port, socket, ip, peer_port, buffer) do
     receive do
-      (^port, {:data, audio}) ->
+      {^port, {:data, audio}} ->
         remaining = send_frames(
           buffer <> audio, socket, ip, peer_port
         )
-
         capture(port, socket, ip, peer_port, remaining)
 
         {^port, {:exit_status, status}} ->
