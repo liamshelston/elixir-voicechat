@@ -15,7 +15,7 @@ defmodule VoiceSender do
 
   def capture_args do
     case :os.type() do
-      {:unix, :darwin} ->
+      {:unix, :darwin, :linux} ->
         ["-f", "avfoundation", "-i", ":default"]
 
       {:win32, _} ->
