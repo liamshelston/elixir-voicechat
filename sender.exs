@@ -1,4 +1,4 @@
-defmodule Sender do
+defmodule TextSender do
   def sendMsg(socket, ip, port) do
     message = IO.gets("> ") |> String.trim()
 

@@ -2,10 +2,10 @@ defmodule VoiceSender do
   def capture_args do
     case :os.type() do
       {:unix, :darwin} ->
-        ["-f", "avfoundation", "-i", ":0"]
+        ["-f", "avfoundation", "-i", ":default"]
 
       {:win32, _} ->
-        ["-f", "dshow", "-i", "audio=Microphone (BlackShark V3 Xbox - Chat)"]
+        ["-f", "openal", "-i", ""]
     end
   end
 
