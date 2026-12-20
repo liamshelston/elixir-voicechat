@@ -10,9 +10,7 @@ defmodule Server do
   end
 
   def listen(socket, clients) do
-    {ip, port, data} =
       {:ok, {ip, port, data}} = :gen_udp.recv(socket, 0)
-      {ip, port, data}
       case data do
         <<0>> ->
           clients = MapSet.put(clients, {ip, port})
