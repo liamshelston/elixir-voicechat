@@ -20,7 +20,7 @@ defmodule Receiver do
   end
 
   def listen(socket, player) do
-    {:ok, {ip, _port, audio}} = :gen_udp.recv(socket, 0)
+    {:ok, {_ip, _port, audio}} = :gen_udp.recv(socket, 0)
 
     samples = for <<sample::signed-little-16 <- audio>>, do: abs(sample)
 
