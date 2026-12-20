@@ -13,23 +13,26 @@ defmodule Server do
       {:ok, {ip, port, data}} = :gen_udp.recv(socket, 0)
       clients =
         case data do
+
           <<0>> ->
-            clients = MapSet.put(clients, {ip, port})
             IO.puts("Registering Client at IP: #{:inet.ntoa(ip)}")
             :gen_udp.send(socket, ip, port, <<1>>)
-          <<1>> ->
-            IO.puts("Sending handshake to client")
-            clients
+            MapSet.put(clients, {ip, port})
+
           <<2, audio::binary>> -> # RECEIVED AUDIO BYTES, DISTRIBUTE TO CLIENTS
             distributeVoice(socket, clients, audio)
             IO.puts("AUDIO: Audio packet received from #{:inet.ntoa(ip)}")
             clients
+
           <<3>> ->
-            clients = MapSet.delete(clients, {ip, port})
+            MapSet.delete(clients, {ip, port})
+
           <<4>> ->
             IO.puts("Connection from: #{:inet.ntoa(ip)} MAINTAINING")
             clients
+
           _ ->
+            IO.puts("Unknown packet")
             clients
         end
       IO.inspect(clients, label: "Connected clients")
