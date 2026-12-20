@@ -5,7 +5,7 @@ Code.require_file("receiver.exs", __DIR__)
 
 input = IO.gets("Enter Server IP address: ") |> String.trim()
 
-{server_ip, server_port} =
+{_server_ip, _server_port} =
     {:ok, ip} = :inet.parse_address(String.to_charlist(input))
 
     :gen_udp.send(socket, ip, 5000, <<0>>)
