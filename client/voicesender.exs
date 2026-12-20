@@ -36,7 +36,8 @@ defmodule VoiceSender do
       "-ar", "16000",
       "-f", "s16le",
       "-flush_packets", "1",
-      "pipe:1"
+      "pipe:1",
+      "-nostats"
     ]
 
     IO.inspect(args, label: "FFmpeg arguments")
@@ -67,6 +68,11 @@ defmodule VoiceSender do
     <<frame::binary-size(640), rest::binary>>,
     socket, ip, server_port
   ) do
+
+    samples = for <<sample::signed-little-16 <- frame>>, do: abs(sample)
+
+    IO.inspect(Enum.max(samples), label: "Sending amplitude")
+
     :gen_udp.send(socket, ip, server_port, <<2, frame::binary>>)
 
     send_frames(rest, socket, ip, server_port)
