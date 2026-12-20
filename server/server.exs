@@ -20,7 +20,7 @@ defmodule Server do
             MapSet.put(clients, {ip, port})
 
           <<2, audio::binary>> -> # RECEIVED AUDIO BYTES, DISTRIBUTE TO CLIENTS
-            distributeVoice(socket, clients, audio)
+            distributeVoice(socket, clients, audio, ip)
             IO.puts("AUDIO: Audio packet received from #{:inet.ntoa(ip)}")
             clients
 
@@ -39,9 +39,11 @@ defmodule Server do
       listen(socket, clients)
   end
 
-  def distributeVoice(socket, clients, data) do
+  def distributeVoice(socket, clients, data, inc_ip) do
     Enum.each(clients, fn {ip, port} ->
-      :gen_udp.send(socket, ip, port, data)
+      if ip != inc_ip do
+        :gen_udp.send(socket, ip, port, data)
+      end
     end)
   end
 end
