@@ -1,4 +1,4 @@
-Code.require_file("sender.exs", __DIR__)
+Code.require_file("voicesender.exs", __DIR__)
 Code.require_file("receiver.exs", __DIR__)
 
 {:ok, socket} = :gen_udp.open(5000, [:binary, active: false]) # receive
@@ -24,5 +24,4 @@ input = IO.gets("Enter IP address (blank to wait): ") |> String.trim()
   end
 
 spawn(fn -> Receiver.start(socket) end)
-
-Sender.sendMsg(socket, peer_ip, peer_port)
+VoiceSender.start(socket, peer_ip, peer_port)

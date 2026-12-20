@@ -1,6 +1,6 @@
 defmodule Sender do
   def sendMsg(socket, ip, port) do
-  message = IO.gets("> ") |> String.trim()
+    message = IO.gets("> ") |> String.trim()
 
     :gen_udp.send(socket, ip, 5000, message)
 
