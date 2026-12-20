@@ -1,5 +1,5 @@
 #!/bin/bash
 
-echo "Starting client.."
+echo "Starting client..."
 
 elixir ./client/main.exs
