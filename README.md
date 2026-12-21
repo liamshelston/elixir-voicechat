@@ -49,55 +49,19 @@ Enter Server IP address: 192.168.1.50
 
 Both clients should use the same address. Allow microphone access if prompted.
 
-### 3. Test both directions
-
-Speak into client A's microphone and listen on client B, then switch. The server skips the sender's IP address, so **you won't hear yourself when you're the only client**.
-
-To trace a voice frame, watch the three terminals while someone speaks.
-
 | Client A | Server | Client B |
 | --- | --- | --- |
 | `Sending amplitude` rises | `AUDIO: Audio packet received` appears | `Peak amplitude` rises |
 
 ## How it works
 
-The client runs capture and playback in separate BEAM processes that share a UDP socket. [VoiceSender](vc_client/lib/voicesender.ex) reads raw PCM from FFmpeg through an Elixir port. It splits the incoming bytes into complete 20 ms frames and saves any leftover bytes for the next read.
+The client runs capture and playback in separate BEAM processes that share a UDP socket. [VoiceSender](vc_client/lib/voicesender.ex) reads from FFmpeg through an Elixir port. It splits the incoming bytes into complete 20 ms frames.
 
-```mermaid
-sequenceDiagram
-    participant A as Client A
-    participant S as Elixir server
-    participant B as Client B
-    A->>S: Join
-    S-->>A: Acknowledge
-    B->>S: Join
-    S-->>B: Acknowledge
-    A->>S: 1-byte tag + 640 bytes of audio
-    S->>B: 640 bytes of audio
-    B->>S: 1-byte tag + 640 bytes of audio
-    S->>A: 640 bytes of audio
-```
-
-The [server](vc_server/lib/server.ex) stores registered IP and port pairs in a `MapSet`. It removes the audio tag and forwards each frame to clients at other IP addresses. The [receiver](vc_client/lib/receiver.ex) pipes the PCM directly into FFplay.
-
-At 16 kHz, each 20 ms frame contains 320 mono samples. Signed 16-bit little-endian PCM uses two bytes per sample, giving **640 bytes per frame** and **256 kbit/s per speaker** before protocol overhead.
-
-## Troubleshooting
-
-| Symptom | What to check |
-| --- | --- |
-| The launcher can't find a file | Extract the full archive and run the script from its own folder. |
-| `:eaddrinuse` at startup | The client and server each bind local UDP port 5000. Run them on separate hosts. |
-| The client waits after you enter an address | Check the server is running and reachable over UDP 5000. Restart the client to retry the join. |
-| Audio goes out but nobody hears it | Check that the server sees different IP addresses for the clients. It skips all recipients sharing the sender's IP. |
-| The microphone stays silent | Check the default input and microphone permissions. The macOS client uses AVFoundation. The Windows client looks up the default microphone with PowerShell and opens it through OpenAL. |
-| Incoming peaks rise but playback is silent | Check the selected output device and run `ffplay -version` in the same terminal. |
+The [server](vc_server/lib/server.ex) stores registered IP and port pairs in a `MapSet` when a user connects. It removes the audio tag and forwards each frame to clients at other IP addresses. The [receiver](vc_client/lib/receiver.ex) pipes audio bytes directly into FFplay.
 
 ## Development
 
-The [client](vc_client/) and [server](vc_server/) are separate Mix projects. To run either from source, use Elixir `~> 1.20` with compatible Erlang/OTP and run `mix run --no-halt` inside the corresponding project directory.
-
-The server can register multiple clients. Playback currently processes frames in arrival order without mixing simultaneous speakers, so two clients give the clearest audio.
+The [client](vc_client/) and [server](vc_server/) are separate Mix projects. To run either from source, use Elixir `~> 1.20` with compatible Erlang/OTP and run `mix run --no-halt` inside the corresponding project directory. Alternatively, the non-compiled script files are also provided under `client_scripts` and `server_scripts`. These can be run with `elixir filename.exs`
 
 ## License
 
