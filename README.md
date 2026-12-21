@@ -16,7 +16,7 @@ Extract the entire ZIP. Keep the script alongside the folders it came with and r
 
 ## Start a call
 
-For a two-person call, use one server and two client machines on a ***trusted private network***. Each client needs a microphone, an audio output device, and access to `ffmpeg` and `ffplay` on its `PATH`.
+For a two-person call (Recommended), use one server and two client machines on a ***trusted private network***. Each client needs a microphone, an audio output device, and access to `ffmpeg` and `ffplay` on its `PATH`.
 
 > [!WARNING]
 > The microphone starts streaming as soon as the server acknowledges the connection. The current protocol has no authentication or encryption. Keep the server on a trusted network.
@@ -38,7 +38,7 @@ Leave the terminal open. The server listens on **UDP port 5000**. Give both part
 
 ### 2. Launch each client
 
-- **macOS** — Open Terminal in the folder containing `run.sh` and run `bash run.sh`.
+- **macOS** — Open Terminal in the folder containing `start.sh` or and run `bash run.sh`.
 - **Windows** — Open the extracted Windows client folder and run its bundled launch script.
 
 When prompted, enter the server's IPv4 address without the port.
@@ -48,10 +48,6 @@ Enter Server IP address: 192.168.1.50
 ```
 
 Both clients should use the same address. Allow microphone access if prompted.
-
-| Client A | Server | Client B |
-| --- | --- | --- |
-| `Sending amplitude` rises | `AUDIO: Audio packet received` appears | `Peak amplitude` rises |
 
 ## How it works
 
