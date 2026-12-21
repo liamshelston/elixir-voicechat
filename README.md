@@ -2,11 +2,9 @@
 
 A client-server voice chat application written in Elixir. Each client sends microphone audio to a central UDP server, which forwards it to the other connected clients. Everyone joins with the same server address.
 
-**Client A → Server → Client B** &nbsp; · &nbsp; **Client B → Server → Client A**
-
 ## Download
 
-Choose a build from [GitHub Releases](https://github.com/liamshelston/elixir-voicechat/releases). Each ZIP includes a launch script. You can run the packaged builds without cloning the repository or compiling Elixir.
+Choose a build from [Releases](https://github.com/liamshelston/elixir-voicechat/releases). Each ZIP includes a launch script. You can run the packaged builds without cloning the repository or compiling Elixir.
 
 | Role | Platform | Download · v0.0.1 | Launcher |
 | --- | --- | --- | --- |
@@ -18,17 +16,22 @@ Extract the entire ZIP. Keep the script alongside the folders it came with and r
 
 ## Start a call
 
-For a two-person call, use one server and two client machines on a trusted private network. The server needs no audio hardware. Each client needs a microphone, an audio output device, and access to `ffmpeg` and `ffplay` on its `PATH`.
+For a two-person call, use one server and two client machines on a ***trusted private network***. Each client needs a microphone, an audio output device, and access to `ffmpeg` and `ffplay` on its `PATH`.
 
 > [!WARNING]
 > The microphone starts streaming as soon as the server acknowledges the connection. The current protocol has no authentication or encryption. Keep the server on a trusted network.
 
 ### 1. Start the server
 
-On the server Mac, open Terminal in the extracted folder containing `start.sh` and run the launcher.
+On the server device, open a Terminal in the extracted folder and run the launcher.
 
+MacOS/Linux
 ```sh
 bash start.sh
+```
+Windows
+```bat
+start.bat
 ```
 
 Leave the terminal open. The server listens on **UDP port 5000**. Give both participants the server's private IPv4 address, for example `192.168.1.50`.
