@@ -1,2 +1,2 @@
 @echo off
-elixir ./client/main.exs
+./vc_client/_build/prod/rel/vc_client/bin/vc_client start
