@@ -38,7 +38,7 @@ Leave the terminal open. The server listens on **UDP port 5000**. Give both part
 
 ### 2. Launch each client
 
-- **macOS** — Open Terminal in the folder containing `start.sh` or and run `bash run.sh`.
+- **macOS/Linux** — Open Terminal in the folder containing `start.sh` or and run `bash run.sh`.
 - **Windows** — Open the extracted Windows client folder and run its bundled launch script.
 
 When prompted, enter the server's IPv4 address without the port.
@@ -61,4 +61,4 @@ The [client](vc_client/) and [server](vc_server/) are separate Mix projects. To 
 
 ## License
 
-[MIT](LICENSE) © 2026 FieldFlash
+[MIT](LICENSE) © 2026 liamshelston
