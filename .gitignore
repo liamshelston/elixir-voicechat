@@ -1,0 +1,7 @@
+legacy
+.gitattributes
+.github
+.vscode
+winclient.bat
+server.sh
+client.sh
